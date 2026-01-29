@@ -1,0 +1,152 @@
+{
+    "apis": [
+        {
+            "path": "/products/search/hints",
+            "name": "Search Products",
+            "description": "Get search hints for products based on a query string and also provide keyword suggestions."
+        },
+        {
+            "path": "/products",
+            "query": {
+                "category_id": "optional|string|The unique identifier of the category to filter products.",
+                "page": "optional|number|The page number for pagination.",
+                "limit": "optional|number|The number of products to return per page.",
+                "search": "optional|string|A search term to filter products by name or description.",
+                "sort_by": "optional|string|The field to sort the products by 'price H2L','price L2H', 'popularity', or 'newest'.",
+                "dynamic_filters": "optional|boolean|Whether to apply dynamic filters based on product attributes."
+            },
+            "name": "Product List",
+            "description": "Get detailed information about a specific product using its unique identifier.",
+            "data": {
+                "products": [
+                    {
+                        "id": "string|The unique identifier of the product.",
+                        "descriptions": {
+                            "title": "string|The title of the product.",
+                            "highlights": "string|Key highlights of the product."
+                        },
+                        "pricingAndOffers": {
+                            "price": "object|An object containing detailed pricing information for the product.",
+                            "currency": "string|The currency code for the product price (e.g., USD, EUR).",
+                            "discount": "object|An object containing discount details for the product.",
+                            "discountPercentage": "number|The percentage of discount applied to the product."
+                        },
+                        "ratingsAndReviews": {
+                            "averageRating": "number|The average rating of the product.",
+                            "totalRatings": "number|The total number of ratings the product has received."
+                        },
+                        "imagesAndMedia": {
+                            "thumbnailImage": "string|The URL of the product's thumbnail image."
+                        },
+                        "status": {
+                            "isNew": "boolean|Indicates whether the product is newly added.",
+                            "isOnSale": "boolean|Indicates whether the product is currently on sale."
+                        },
+                        "isWishlist": "boolean|Indicates whether the product is in the user's wishlist."
+                    }
+                ],
+                "pagination": {
+                    "total": "number|The total number of products available.",
+                    "page": "number|The current page number.",
+                    "limit": "number|The number of products returned per page.",
+                    "pages": "number|The total number of pages available."
+                }
+            }
+        },
+        {
+            "path": "/products/{product_id}",
+            "name": "Product Details",
+            "description": "Get detailed information about a specific product using its unique identifier.",
+            "data": {
+                "id": "string|The unique identifier of the product.",
+                "descriptions": {
+                    "title": "string|The title of the product.",
+                    "highlights": "string|Key highlights of the product.",
+                    "description": "string|A detailed description of the product.",
+                    "specifications": "object|A key-value pair object containing product specifications.",
+                    "bulletPoints": "array|string[]|A list of bullet points highlighting key features of the product.",
+                    "shortDescription": "string|A brief description of the product.",
+                    "metaTitle": "string|The meta title for SEO purposes.",
+                    "metaDescription": "string|The meta description for SEO purposes.",
+                    "metaKeywords": "array|string[]|A list of meta keywords for SEO purposes."
+                },
+                "pricingAndOffers": {
+                    "price": "object|An object containing detailed pricing information for the product.",
+                    "currency": "string|The currency code for the product price (e.g., USD, EUR).",
+                    "discount": "object|An object containing discount details for the product.",
+                    "discountPercentage": "number|The percentage of discount applied to the product."
+                },
+                "imagesAndMedia": {
+                    "thumbnailImage": "string|The URL of the product's thumbnail image.",
+                    "images": [
+                        {
+                            "url": "string|The URL of the product image.",
+                            "altText": "string|The alt text for the product image.",
+                            "isPrimary": "boolean|Indicates whether this image is the primary image for the product.",
+                            "order": "number|The display order of the image."
+                        }
+                    ],
+                    "videos": [
+                        {
+                            "url": "string|The URL of the product video.",
+                            "thumbnail": "string|The thumbnail image URL for the video.",
+                            "duration": "number|The duration of the video in seconds.",
+                            "title": "string|The title of the video.",
+                            "order": "number|The display order of the video."
+                        }
+                    ]
+                },
+                "inventory": {
+                    "stockQuantity": "number|The current stock quantity of the product.",
+                    "lowStockThreshold": "number|The threshold quantity to trigger low stock alerts.",
+                    "inStock": "boolean|Indicates whether the product is in stock.",
+                    "minOrderQuantity": "number|The minimum quantity that can be ordered.",
+                    "maxOrderQuantity": "number|The maximum quantity that can be ordered."
+                },
+                "hasVariants": "boolean|Indicates whether the product has variants.",
+                "variants": {
+                    "variantAttributes": "array|string[]|A list of attributes that define the product variants.",
+                    "defaultVariantId": "string|The unique identifier of the default variant.",
+                    "variantOptions": [
+                        {
+                            "variantId": "string|The unique identifier of the variant.",
+                            "attributes": "object|A key-value pair object containing variant attributes.",
+                            "price": "number|The price of the variant.",
+                            "stockQuantity": "number|The stock quantity of the variant.",
+                            "images": "array|string[]|A list of image URLs for the variant."
+                        }
+                    ]
+                },
+                "ratingsAndReviews": {
+                    "averageRating": "number|The average rating of the product.",
+                    "totalRatings": "number|The total number of ratings the product has received.",
+                    "totalReviews": "number|The total number of reviews the product has received.",
+                    "ratingDistribution": {
+                        "5": "number|The number of 5-star ratings.",
+                        "4": "number|The number of 4-star ratings.",
+                        "3": "number|The number of 3-star ratings.",
+                        "2": "number|The number of 2-star ratings.",
+                        "1": "number|The number of 1-star ratings."
+                    },
+                    "reviewSummary": {
+                        "positive": "number|The number of positive reviews.",
+                        "neutral": "number|The number of neutral reviews.",
+                        "negative": "number|The number of negative reviews."
+                    }
+                },
+                "shippingAndLogistics": {
+                    "deliveryOptions": "array|string[]|A list of available delivery options for the product.",
+                    "codAvailable": "boolean|Indicates whether Cash on Delivery (COD) is available for the product.",
+                    "shipsFrom": "string|The location from which the product is shipped.",
+                    "returnPolicy": "string|The return policy for the product.",
+                    "warranty": "string|The warranty information for the product."
+                },
+                "status": {
+                    "isNew": "boolean|Indicates whether the product is newly added.",
+                    "isOnSale": "boolean|Indicates whether the product is currently on sale."
+                },
+                "isWishlist": "boolean|Indicates whether the product is in the user's wishlist."
+            }
+        }
+    ]
+}
